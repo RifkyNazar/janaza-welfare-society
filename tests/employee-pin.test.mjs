@@ -4,6 +4,18 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { loadServerModule } from "./load-server-module.mjs";
 
+test("read-only auth responses cannot write or clear an Auth.js session cookie", async () => {
+  const { withoutSessionCookieWrites } = loadServerModule("lib/employee-session-cookie.ts");
+  const headers = new Headers({ "X-Middleware-Next": "1" });
+  headers.append("Set-Cookie", "__Secure-authjs.session-token.0=refreshed; Path=/; HttpOnly; Secure");
+  headers.append("Set-Cookie", "authjs.session-token=; Max-Age=0");
+  headers.append("Set-Cookie", "authjs.csrf-token=example; Path=/; HttpOnly");
+  const filtered = withoutSessionCookieWrites(new Response("body", { headers }));
+  assert.equal(filtered.headers.get("X-Middleware-Next"), "1");
+  assert.deepEqual(filtered.headers.getSetCookie(), ["authjs.csrf-token=example; Path=/; HttpOnly"]);
+  assert.equal(await filtered.text(), "body");
+});
+
 const phones = loadServerModule("lib/employee-phone.ts");
 const durations = loadServerModule("lib/employee-session-duration.ts");
 const phone = "+94771234567";

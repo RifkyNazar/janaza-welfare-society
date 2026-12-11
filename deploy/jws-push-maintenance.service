@@ -1,0 +1,11 @@
+[Unit]
+Description=Process pending JWS Web Push deliveries
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/curl --config /etc/jws/push-maintenance.curl --silent --show-error --fail --max-time 55
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict

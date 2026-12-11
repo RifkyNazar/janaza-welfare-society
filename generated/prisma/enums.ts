@@ -84,6 +84,16 @@ export const DonationStatus = {
 export type DonationStatus = (typeof DonationStatus)[keyof typeof DonationStatus]
 
 
+export const PushEvent = {
+  CUSTOMER_REQUEST: 'CUSTOMER_REQUEST',
+  ADMIN_REQUEST: 'ADMIN_REQUEST',
+  SUPERVISOR_REQUEST: 'SUPERVISOR_REQUEST',
+  EMPLOYEE_ASSIGNMENT: 'EMPLOYEE_ASSIGNMENT'
+} as const
+
+export type PushEvent = (typeof PushEvent)[keyof typeof PushEvent]
+
+
 export const OperationSource = {
   TASK_BASED: 'TASK_BASED',
   MANUAL: 'MANUAL'

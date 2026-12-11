@@ -47,6 +47,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model StaffSession
+ *
+ */
+export type StaffSession = Prisma.StaffSessionModel
+/**
  * Model EmployeePinCredential
  *
  */
@@ -71,6 +76,16 @@ export type EmployeeAuthThrottle = Prisma.EmployeeAuthThrottleModel
  * 
  */
 export type StaffPushSubscription = Prisma.StaffPushSubscriptionModel
+/**
+ * Model CustomerPushSubscription
+ *
+ */
+export type CustomerPushSubscription = Prisma.CustomerPushSubscriptionModel
+/**
+ * Model PushDelivery
+ *
+ */
+export type PushDelivery = Prisma.PushDeliveryModel
 /**
  * Model EmployeeProfile
  * 

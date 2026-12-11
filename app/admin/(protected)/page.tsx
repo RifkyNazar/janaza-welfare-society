@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+import { browserPushKey } from "@/lib/notifications/push";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { EmployeeStatusBadge } from "@/components/admin/employee-status-badge";
 import { RequestStatusBadge } from "@/components/admin/request-status-badge";
@@ -100,7 +101,7 @@ export default async function AdminDashboardPage() {
         ))}
       </div>
 
-      <div id="notifications"><PushNotificationControl vapidPublicKey={process.env.NEXT_PUBLIC_WEB_PUSH_VAPID_PUBLIC_KEY?.trim() ?? ""} /></div>
+      <div id="notifications"><PushNotificationControl vapidPublicKey={browserPushKey()} /></div>
     </div>
   );
 }

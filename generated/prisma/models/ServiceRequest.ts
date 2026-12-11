@@ -41,6 +41,7 @@ export type ServiceRequestSumAggregateOutputType = {
 export type ServiceRequestMinAggregateOutputType = {
   id: number | null
   requestCode: string | null
+  submissionDigest: string | null
   requesterName: string | null
   mobileNumber: string | null
   alternativeNumber: string | null
@@ -66,6 +67,7 @@ export type ServiceRequestMinAggregateOutputType = {
 export type ServiceRequestMaxAggregateOutputType = {
   id: number | null
   requestCode: string | null
+  submissionDigest: string | null
   requesterName: string | null
   mobileNumber: string | null
   alternativeNumber: string | null
@@ -91,6 +93,7 @@ export type ServiceRequestMaxAggregateOutputType = {
 export type ServiceRequestCountAggregateOutputType = {
   id: number
   requestCode: number
+  submissionDigest: number
   requesterName: number
   mobileNumber: number
   alternativeNumber: number
@@ -130,6 +133,7 @@ export type ServiceRequestSumAggregateInputType = {
 export type ServiceRequestMinAggregateInputType = {
   id?: true
   requestCode?: true
+  submissionDigest?: true
   requesterName?: true
   mobileNumber?: true
   alternativeNumber?: true
@@ -155,6 +159,7 @@ export type ServiceRequestMinAggregateInputType = {
 export type ServiceRequestMaxAggregateInputType = {
   id?: true
   requestCode?: true
+  submissionDigest?: true
   requesterName?: true
   mobileNumber?: true
   alternativeNumber?: true
@@ -180,6 +185,7 @@ export type ServiceRequestMaxAggregateInputType = {
 export type ServiceRequestCountAggregateInputType = {
   id?: true
   requestCode?: true
+  submissionDigest?: true
   requesterName?: true
   mobileNumber?: true
   alternativeNumber?: true
@@ -292,6 +298,7 @@ export type ServiceRequestGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 export type ServiceRequestGroupByOutputType = {
   id: number
   requestCode: string
+  submissionDigest: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber: string | null
@@ -340,6 +347,7 @@ export type ServiceRequestWhereInput = {
   NOT?: Prisma.ServiceRequestWhereInput | Prisma.ServiceRequestWhereInput[]
   id?: Prisma.IntFilter<"ServiceRequest"> | number
   requestCode?: Prisma.StringFilter<"ServiceRequest"> | string
+  submissionDigest?: Prisma.StringNullableFilter<"ServiceRequest"> | string | null
   requesterName?: Prisma.StringFilter<"ServiceRequest"> | string
   mobileNumber?: Prisma.StringFilter<"ServiceRequest"> | string
   alternativeNumber?: Prisma.StringNullableFilter<"ServiceRequest"> | string | null
@@ -368,6 +376,7 @@ export type ServiceRequestWhereInput = {
 export type ServiceRequestOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   requestCode?: Prisma.SortOrder
+  submissionDigest?: Prisma.SortOrderInput | Prisma.SortOrder
   requesterName?: Prisma.SortOrder
   mobileNumber?: Prisma.SortOrder
   alternativeNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -397,6 +406,7 @@ export type ServiceRequestOrderByWithRelationInput = {
 export type ServiceRequestWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   requestCode?: string
+  submissionDigest?: string
   AND?: Prisma.ServiceRequestWhereInput | Prisma.ServiceRequestWhereInput[]
   OR?: Prisma.ServiceRequestWhereInput[]
   NOT?: Prisma.ServiceRequestWhereInput | Prisma.ServiceRequestWhereInput[]
@@ -423,11 +433,12 @@ export type ServiceRequestWhereUniqueInput = Prisma.AtLeast<{
   taskAssignments?: Prisma.TaskAssignmentListRelationFilter
   preferredVehicle?: Prisma.XOR<Prisma.VehicleNullableScalarRelationFilter, Prisma.VehicleWhereInput> | null
   serviceSelections?: Prisma.RequestServiceSelectionListRelationFilter
-}, "id" | "requestCode">
+}, "id" | "requestCode" | "submissionDigest">
 
 export type ServiceRequestOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   requestCode?: Prisma.SortOrder
+  submissionDigest?: Prisma.SortOrderInput | Prisma.SortOrder
   requesterName?: Prisma.SortOrder
   mobileNumber?: Prisma.SortOrder
   alternativeNumber?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -461,6 +472,7 @@ export type ServiceRequestScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ServiceRequestScalarWhereWithAggregatesInput | Prisma.ServiceRequestScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"ServiceRequest"> | number
   requestCode?: Prisma.StringWithAggregatesFilter<"ServiceRequest"> | string
+  submissionDigest?: Prisma.StringNullableWithAggregatesFilter<"ServiceRequest"> | string | null
   requesterName?: Prisma.StringWithAggregatesFilter<"ServiceRequest"> | string
   mobileNumber?: Prisma.StringWithAggregatesFilter<"ServiceRequest"> | string
   alternativeNumber?: Prisma.StringNullableWithAggregatesFilter<"ServiceRequest"> | string | null
@@ -485,6 +497,7 @@ export type ServiceRequestScalarWhereWithAggregatesInput = {
 
 export type ServiceRequestCreateInput = {
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -512,6 +525,7 @@ export type ServiceRequestCreateInput = {
 export type ServiceRequestUncheckedCreateInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -538,6 +552,7 @@ export type ServiceRequestUncheckedCreateInput = {
 
 export type ServiceRequestUpdateInput = {
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -565,6 +580,7 @@ export type ServiceRequestUpdateInput = {
 export type ServiceRequestUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -592,6 +608,7 @@ export type ServiceRequestUncheckedUpdateInput = {
 export type ServiceRequestCreateManyInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -616,6 +633,7 @@ export type ServiceRequestCreateManyInput = {
 
 export type ServiceRequestUpdateManyMutationInput = {
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -640,6 +658,7 @@ export type ServiceRequestUpdateManyMutationInput = {
 export type ServiceRequestUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -671,6 +690,7 @@ export type ServiceRequestOrderByRelevanceInput = {
 export type ServiceRequestCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requestCode?: Prisma.SortOrder
+  submissionDigest?: Prisma.SortOrder
   requesterName?: Prisma.SortOrder
   mobileNumber?: Prisma.SortOrder
   alternativeNumber?: Prisma.SortOrder
@@ -702,6 +722,7 @@ export type ServiceRequestAvgOrderByAggregateInput = {
 export type ServiceRequestMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requestCode?: Prisma.SortOrder
+  submissionDigest?: Prisma.SortOrder
   requesterName?: Prisma.SortOrder
   mobileNumber?: Prisma.SortOrder
   alternativeNumber?: Prisma.SortOrder
@@ -727,6 +748,7 @@ export type ServiceRequestMaxOrderByAggregateInput = {
 export type ServiceRequestMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   requestCode?: Prisma.SortOrder
+  submissionDigest?: Prisma.SortOrder
   requesterName?: Prisma.SortOrder
   mobileNumber?: Prisma.SortOrder
   alternativeNumber?: Prisma.SortOrder
@@ -862,6 +884,7 @@ export type ServiceRequestUpdateOneRequiredWithoutTaskAssignmentsNestedInput = {
 
 export type ServiceRequestCreateWithoutServiceSelectionsInput = {
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -888,6 +911,7 @@ export type ServiceRequestCreateWithoutServiceSelectionsInput = {
 export type ServiceRequestUncheckedCreateWithoutServiceSelectionsInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -929,6 +953,7 @@ export type ServiceRequestUpdateToOneWithWhereWithoutServiceSelectionsInput = {
 
 export type ServiceRequestUpdateWithoutServiceSelectionsInput = {
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -955,6 +980,7 @@ export type ServiceRequestUpdateWithoutServiceSelectionsInput = {
 export type ServiceRequestUncheckedUpdateWithoutServiceSelectionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -980,6 +1006,7 @@ export type ServiceRequestUncheckedUpdateWithoutServiceSelectionsInput = {
 
 export type ServiceRequestCreateWithoutPreferredVehicleInput = {
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -1006,6 +1033,7 @@ export type ServiceRequestCreateWithoutPreferredVehicleInput = {
 export type ServiceRequestUncheckedCreateWithoutPreferredVehicleInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -1061,6 +1089,7 @@ export type ServiceRequestScalarWhereInput = {
   NOT?: Prisma.ServiceRequestScalarWhereInput | Prisma.ServiceRequestScalarWhereInput[]
   id?: Prisma.IntFilter<"ServiceRequest"> | number
   requestCode?: Prisma.StringFilter<"ServiceRequest"> | string
+  submissionDigest?: Prisma.StringNullableFilter<"ServiceRequest"> | string | null
   requesterName?: Prisma.StringFilter<"ServiceRequest"> | string
   mobileNumber?: Prisma.StringFilter<"ServiceRequest"> | string
   alternativeNumber?: Prisma.StringNullableFilter<"ServiceRequest"> | string | null
@@ -1085,6 +1114,7 @@ export type ServiceRequestScalarWhereInput = {
 
 export type ServiceRequestCreateWithoutTaskAssignmentsInput = {
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -1111,6 +1141,7 @@ export type ServiceRequestCreateWithoutTaskAssignmentsInput = {
 export type ServiceRequestUncheckedCreateWithoutTaskAssignmentsInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -1152,6 +1183,7 @@ export type ServiceRequestUpdateToOneWithWhereWithoutTaskAssignmentsInput = {
 
 export type ServiceRequestUpdateWithoutTaskAssignmentsInput = {
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1178,6 +1210,7 @@ export type ServiceRequestUpdateWithoutTaskAssignmentsInput = {
 export type ServiceRequestUncheckedUpdateWithoutTaskAssignmentsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1204,6 +1237,7 @@ export type ServiceRequestUncheckedUpdateWithoutTaskAssignmentsInput = {
 export type ServiceRequestCreateManyPreferredVehicleInput = {
   id?: number
   requestCode: string
+  submissionDigest?: string | null
   requesterName: string
   mobileNumber: string
   alternativeNumber?: string | null
@@ -1227,6 +1261,7 @@ export type ServiceRequestCreateManyPreferredVehicleInput = {
 
 export type ServiceRequestUpdateWithoutPreferredVehicleInput = {
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1253,6 +1288,7 @@ export type ServiceRequestUpdateWithoutPreferredVehicleInput = {
 export type ServiceRequestUncheckedUpdateWithoutPreferredVehicleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1279,6 +1315,7 @@ export type ServiceRequestUncheckedUpdateWithoutPreferredVehicleInput = {
 export type ServiceRequestUncheckedUpdateManyWithoutPreferredVehicleInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   requestCode?: Prisma.StringFieldUpdateOperationsInput | string
+  submissionDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requesterName?: Prisma.StringFieldUpdateOperationsInput | string
   mobileNumber?: Prisma.StringFieldUpdateOperationsInput | string
   alternativeNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1343,6 +1380,7 @@ export type ServiceRequestCountOutputTypeCountServiceSelectionsArgs<ExtArgs exte
 export type ServiceRequestSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   requestCode?: boolean
+  submissionDigest?: boolean
   requesterName?: boolean
   mobileNumber?: boolean
   alternativeNumber?: boolean
@@ -1374,6 +1412,7 @@ export type ServiceRequestSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type ServiceRequestSelectScalar = {
   id?: boolean
   requestCode?: boolean
+  submissionDigest?: boolean
   requesterName?: boolean
   mobileNumber?: boolean
   alternativeNumber?: boolean
@@ -1396,7 +1435,7 @@ export type ServiceRequestSelectScalar = {
   serviceCategory?: boolean
 }
 
-export type ServiceRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestCode" | "requesterName" | "mobileNumber" | "alternativeNumber" | "relationshipToDeceased" | "serviceType" | "requiredDate" | "requiredTime" | "placeType" | "address" | "area" | "locationLink" | "latitude" | "longitude" | "hospitalName" | "note" | "status" | "createdAt" | "updatedAt" | "preferredVehicleId" | "serviceCategory", ExtArgs["result"]["serviceRequest"]>
+export type ServiceRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "requestCode" | "submissionDigest" | "requesterName" | "mobileNumber" | "alternativeNumber" | "relationshipToDeceased" | "serviceType" | "requiredDate" | "requiredTime" | "placeType" | "address" | "area" | "locationLink" | "latitude" | "longitude" | "hospitalName" | "note" | "status" | "createdAt" | "updatedAt" | "preferredVehicleId" | "serviceCategory", ExtArgs["result"]["serviceRequest"]>
 export type ServiceRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   taskAssignments?: boolean | Prisma.ServiceRequest$taskAssignmentsArgs<ExtArgs>
   preferredVehicle?: boolean | Prisma.ServiceRequest$preferredVehicleArgs<ExtArgs>
@@ -1414,6 +1453,7 @@ export type $ServiceRequestPayload<ExtArgs extends runtime.Types.Extensions.Inte
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     requestCode: string
+    submissionDigest: string | null
     requesterName: string
     mobileNumber: string
     alternativeNumber: string | null
@@ -1808,6 +1848,7 @@ export interface Prisma__ServiceRequestClient<T, Null = never, ExtArgs extends r
 export interface ServiceRequestFieldRefs {
   readonly id: Prisma.FieldRef<"ServiceRequest", 'Int'>
   readonly requestCode: Prisma.FieldRef<"ServiceRequest", 'String'>
+  readonly submissionDigest: Prisma.FieldRef<"ServiceRequest", 'String'>
   readonly requesterName: Prisma.FieldRef<"ServiceRequest", 'String'>
   readonly mobileNumber: Prisma.FieldRef<"ServiceRequest", 'String'>
   readonly alternativeNumber: Prisma.FieldRef<"ServiceRequest", 'String'>

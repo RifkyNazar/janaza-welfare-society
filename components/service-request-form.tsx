@@ -8,6 +8,7 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { submitServiceRequest, type ServiceRequestActionState } from "@/app/actions/service-request";
 import { CopyRequestCode } from "@/components/copy-request-code";
+import { PushNotificationControl } from "@/components/push-notification-control";
 import { DownloadRequestPdf } from "@/components/download-request-pdf";
 import dynamic from "next/dynamic";
 import { JANAZAH_SERVICE_OPTIONS, VEHICLE_SERVICE_OPTIONS, type PublicServiceCategory } from "@/lib/service-options";
@@ -18,7 +19,7 @@ const LocationPicker = dynamic(() => import("@/components/location-picker").then
 
 const inputClass = "mt-2 min-h-12 w-full rounded-xl border border-border bg-white px-4 py-3 text-base text-foreground outline-none transition placeholder:text-muted/60 focus:border-primary focus:ring-4 focus:ring-primary/20 motion-reduce:transition-none";
 
-export function ServiceRequestForm() {
+export function ServiceRequestForm({ vapidPublicKey = "", submissionToken = "" }: { vapidPublicKey?: string; submissionToken?: string }) {
   const [category, setCategory] = useState<PublicServiceCategory | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [coordinates, setCoordinates] = useState<{ latitude: number; longitude: number } | null>(null);
@@ -26,6 +27,7 @@ export function ServiceRequestForm() {
   const form = useFormSubmission(submission, isPending);
   const fieldErrors = form.showFeedback ? submission.fieldErrors : undefined;
   const [details, setDetails] = useState({ requesterName: "", mobileNumber: "", area: "", note: "" });
+  const [formToken] = useState(submissionToken);
   const options = category === "JANAZAH" ? JANAZAH_SERVICE_OPTIONS : VEHICLE_SERVICE_OPTIONS;
   const chooseCategory = (value: PublicServiceCategory) => { form.onChange(); setCategory(value); setSelected([]); };
   const chooseService = (code: string) => setSelected((current) => category === "VEHICLE" ? [code] : current.includes(code) ? current.filter((item) => item !== code) : [...current, code]);
@@ -42,6 +44,7 @@ export function ServiceRequestForm() {
   );
 
   return <form action={formAction} onSubmit={form.onSubmit} onChange={form.onChange} noValidate className="jws-card p-4 sm:p-6">
+    <input type="hidden" name="submissionToken" value={formToken} />
     <fieldset className="min-w-0">
       <legend className="text-xl font-semibold"><T text="Choose Service Category" /></legend>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -77,6 +80,7 @@ export function ServiceRequestForm() {
         <input type="hidden" name="latitude" value={coordinates?.latitude ?? ""} /><input type="hidden" name="longitude" value={coordinates?.longitude ?? ""} />
       </div>
       {form.showFeedback && submission.error && <p role="alert" aria-live="assertive" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"><T text={submission.error} /></p>}
+      <PushNotificationControl customer vapidPublicKey={vapidPublicKey} />
       <button type="submit" disabled={isPending} className="mt-7 min-h-12 w-full rounded-full bg-primary px-6 py-3 font-semibold shadow-[0_8px_24px_rgba(8,127,35,0.25)] transition hover:bg-[var(--primary)] disabled:opacity-60 motion-reduce:transition-none sm:w-auto"><T text={isPending ? "Submitting..." : "Submit Request"} /></button>
     </section>}
   </form>;

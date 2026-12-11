@@ -81,6 +81,8 @@ test("credentials only authenticate the requested portal's approved roles", asyn
     "next-auth/providers/credentials": provider => provider,
     "next-auth/jwt": {},
     "@/lib/employee-session-cookie": {},
+    "@/lib/notifications/push-device": {},
+    "@/lib/staff-session": { staffSessionSeconds: 30 * 86400 },
     "bcryptjs": { compare: async (input, stored) => input === stored },
     "@/lib/rate-limit": { consumeRateLimit: async () => ({ allowed: true }) },
     "@/lib/employee-pin": { authenticateEmployee: async (phone, pin) => phone === "0771234567" && pin === "001234" ? accounts[1] : null },

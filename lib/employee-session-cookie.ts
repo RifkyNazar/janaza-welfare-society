@@ -6,6 +6,16 @@ const sessionCookie = /^(?:__Secure-)?authjs\.session-token(?:\.\d+)?$/;
 
 export const isSessionCookie = (name: string) => sessionCookie.test(name);
 
+export function withoutSessionCookieWrites(response: Response) {
+  const cookies = response.headers.getSetCookie();
+  const isSession = (value: string) => isSessionCookie(value.split("=", 1)[0]);
+  if (!cookies.some(isSession)) return response;
+  const headers = new Headers(response.headers);
+  headers.delete("Set-Cookie");
+  for (const cookie of cookies) if (!isSession(cookie)) headers.append("Set-Cookie", cookie);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 function isIssuedSessionCookie(value: string) {
   const [pair] = value.split(";", 1);
   const separator = pair.indexOf("=");

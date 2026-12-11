@@ -2,6 +2,8 @@ import { T } from "@/components/public-language";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ServiceRequestForm } from "@/components/service-request-form";
+import { browserPushKey } from "@/lib/notifications/push";
+import { randomBytes } from "node:crypto";
 
 export const metadata: Metadata = {
   title: "Request Service | Janaza Welfare Society",
@@ -22,7 +24,7 @@ export default async function RequestServicePage() {
           </p>
           <p className="mt-4 text-sm text-muted"><T text="Already submitted a request?" /> <Link href="/track-request" className="font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 hover:text-muted"><T text="Track Request" /></Link></p>
         </div>
-        <ServiceRequestForm />
+        <ServiceRequestForm vapidPublicKey={browserPushKey()} submissionToken={randomBytes(32).toString("base64url")} />
       </div>
     </section>
   );

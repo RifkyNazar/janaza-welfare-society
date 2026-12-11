@@ -1,12 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { randomBytes } from "node:crypto";
+import { after } from "next/server";
+import { createHash, randomBytes } from "node:crypto";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { createRequestConfirmationPdf } from "@/lib/request-confirmation-pdf";
+import { createRequestConfirmationPdf, type RequestConfirmationData } from "@/lib/request-confirmation-pdf";
 import { validateServiceSelection } from "@/lib/service-options";
 import { notifyStaffOfNewServiceRequest } from "@/lib/notifications";
+import { drainPushQueue, queueNewRequestPush, recordPushDeliveries } from "@/lib/notifications/push";
+import { readPushDevice } from "@/lib/notifications/push-device";
 import { consumeRateLimit } from "@/lib/rate-limit";
 
 export type ServiceRequestFormValues = { requesterName: string; mobileNumber: string; area: string; note: string; category: string; serviceCodes: string[]; latitude: string; longitude: string };
@@ -14,6 +17,17 @@ export type ServiceRequestActionState = { error?: string; fieldErrors?: Partial<
 
 function text(formData: FormData, name: string) { const entry = formData.get(name); return typeof entry === "string" ? entry.trim() : ""; }
 function requestCode() { return `JWS-REQ-${new Date().getFullYear()}-${randomBytes(5).toString("hex").toUpperCase()}`; }
+
+async function confirmation(request: RequestConfirmationData): Promise<ServiceRequestActionState> {
+  const result = { requestCode: request.requestCode, status: "NEW" as const, selectedServices: request.serviceSelections?.map(({ serviceLabel }) => serviceLabel) };
+  try {
+    const pdf = await createRequestConfirmationPdf(request);
+    return { ...result, pdfBase64: Buffer.from(pdf).toString("base64") };
+  } catch {
+    console.error("Unable to generate request confirmation PDF.");
+    return result;
+  }
+}
 
 export async function submitServiceRequest(_previousState: ServiceRequestActionState, formData: FormData): Promise<ServiceRequestActionState> {
   void _previousState;
@@ -39,44 +53,65 @@ export async function submitServiceRequest(_previousState: ServiceRequestActionS
   if ((latitude !== null && (!Number.isFinite(latitude) || latitude < -90 || latitude > 90)) || (longitude !== null && (!Number.isFinite(longitude) || longitude < -180 || longitude > 180))) return { error: "Please select a valid map location.", values };
 
   const labels = selectedServices.map((service) => service.label);
+  const token = text(formData, "submissionToken");
+  const submissionDigest = /^[A-Za-z0-9_-]{43}$/.test(token)
+    ? createHash("sha256").update(JSON.stringify([
+      token, requesterName, mobileNumber, area, note, category, selectedServices.map(({ code }) => code).sort(), latitude, longitude,
+    ])).digest("hex")
+    : null;
   const serviceType = category === "JANAZAH" && selectedServices.length > 1 ? "Multiple Janazah Services" : labels[0];
   const now = new Date();
+  const submittedDevice = text(formData, "pushDeviceId");
+  const deviceId = /^[a-z0-9]{25}$/.test(submittedDevice) ? submittedDevice : "";
+  const deviceDigest = deviceId ? await readPushDevice(true) : null;
   const locationLink = latitude !== null && longitude !== null ? `https://www.google.com/maps?q=${latitude},${longitude}` : null;
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const code = requestCode();
     try {
-      const created = await prisma.$transaction(async (tx) => tx.serviceRequest.create({
-        data: {
-          requestCode: code, requesterName, mobileNumber, serviceCategory: category as "JANAZAH" | "VEHICLE", serviceType,
-          preferredVehicleId: null, requiredDate: now, placeType: "OTHER", address: area, area, locationLink, latitude, longitude,
-          note: note || null, status: "NEW",
-          serviceSelections: { create: selectedServices.map((service) => ({ serviceCode: service.code, serviceLabel: service.label })) },
-        },
-        include: { serviceSelections: { orderBy: { id: "asc" } } },
-      }));
+      const created = await prisma.$transaction(async (tx) => {
+        const request = await tx.serviceRequest.create({
+          data: {
+            requestCode: code, submissionDigest, requesterName, mobileNumber, serviceCategory: category as "JANAZAH" | "VEHICLE", serviceType,
+            preferredVehicleId: null, requiredDate: now, placeType: "OTHER", address: area, area, locationLink, latitude, longitude,
+            note: note || null, status: "NEW",
+            serviceSelections: { create: selectedServices.map((service) => ({ serviceCode: service.code, serviceLabel: service.label })) },
+          },
+          include: { serviceSelections: { orderBy: { id: "asc" } } },
+        });
+        await recordPushDeliveries(tx, () => queueNewRequestPush(tx, request.id, deviceId, deviceDigest));
+        return request;
+      });
       revalidatePath("/admin");
       revalidatePath("/admin/service-requests");
       revalidatePath("/supervisor");
       revalidatePath("/supervisor/requests");
-      try {
-        await notifyStaffOfNewServiceRequest({
+      after(async () => {
+        const results = await Promise.allSettled([drainPushQueue(), notifyStaffOfNewServiceRequest({
           requestId: created.id,
           requestCode: created.requestCode,
           category: category === "JANAZAH" ? "Janazah Services" : "Vehicle Services",
           services: created.serviceSelections.map((service) => service.serviceLabel),
           area: created.area,
           submittedAt: created.createdAt,
-        }, created.mobileNumber);
-      } catch {
-        console.error("[notifications] Service request notification failed after request creation completed.");
-      }
-      try {
-        const pdf = await createRequestConfirmationPdf(created);
-        return { requestCode: code, status: "NEW", selectedServices: labels, pdfBase64: Buffer.from(pdf).toString("base64") };
-      } catch (pdfError) { console.error("Unable to generate request confirmation PDF", pdfError); return { requestCode: code, status: "NEW", selectedServices: labels }; }
+        }, created.mobileNumber)]);
+        if (results.some((result) => result.status === "rejected")) console.error("[notifications] Post-commit delivery failed.");
+      });
+      return confirmation(created);
     } catch (error) {
-      const collision = error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002" && String(error.meta?.target ?? "").includes("requestCode");
-      if (!collision) { console.error("Unable to create service request", error); return { error: "Unable to submit your request right now. Please try again.", values }; }
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+        try {
+          const existing = submissionDigest && await prisma.serviceRequest.findUnique({
+            where: { submissionDigest },
+            include: { serviceSelections: { orderBy: { id: "asc" } } },
+          });
+          if (existing) return confirmation(existing);
+        } catch {
+          console.error("Unable to retrieve the existing request confirmation.");
+        }
+        if (String(error.meta?.target ?? "").includes("requestCode")) continue;
+      }
+      console.error("Unable to create service request.");
+      return { error: "Unable to submit your request right now. Please try again.", values };
     }
   }
   return { error: "Unable to create a request code. Please try again.", values };

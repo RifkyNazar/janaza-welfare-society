@@ -26,7 +26,7 @@ export function PortalShell({ title, heading, identity, logout, navigation, chil
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <LanguageSelector />
-              <form action={logout}>
+              <form data-staff-auth action={logout}>
                 <button type="submit" className="jws-button jws-button-outline portal-logout"><T text="Logout" /></button>
               </form>
             </div>

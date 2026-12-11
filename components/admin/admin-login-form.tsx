@@ -11,7 +11,7 @@ export function AdminLoginForm() {
   const [state, formAction, isPending] = useActionState(adminLogin, initialState);
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form data-staff-auth action={formAction} className="space-y-5">
       <div>
         <label htmlFor="admin-email" className="block text-sm font-semibold text-foreground"><T text="Email" /></label>
         <input key={state.values?.email} id="admin-email" name="email" type="email" autoComplete="username" required defaultValue={state.values?.email} className="employee-form-input mt-2" />

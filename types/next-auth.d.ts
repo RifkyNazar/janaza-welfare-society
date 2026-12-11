@@ -24,6 +24,8 @@ declare module "next-auth" {
 
 declare module "next-auth/jwt" {
   interface JWT {
+    staffSession?: string;
+    staffSessionExpiresAt?: number;
     employeeSession?: string;
     employeeSessionExpiresAt?: number;
     id: string;

@@ -196,6 +196,23 @@ export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
 }
 
+export type EnumPushEventFilter<$PrismaModel = never> = {
+  equals?: $Enums.PushEvent | Prisma.EnumPushEventFieldRefInput<$PrismaModel>
+  in?: $Enums.PushEvent[]
+  notIn?: $Enums.PushEvent[]
+  not?: Prisma.NestedEnumPushEventFilter<$PrismaModel> | $Enums.PushEvent
+}
+
+export type EnumPushEventWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PushEvent | Prisma.EnumPushEventFieldRefInput<$PrismaModel>
+  in?: $Enums.PushEvent[]
+  notIn?: $Enums.PushEvent[]
+  not?: Prisma.NestedEnumPushEventWithAggregatesFilter<$PrismaModel> | $Enums.PushEvent
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPushEventFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPushEventFilter<$PrismaModel>
+}
+
 export type BoolFilter<$PrismaModel = never> = {
   equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>
   not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean
@@ -623,6 +640,23 @@ export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumPushEventFilter<$PrismaModel = never> = {
+  equals?: $Enums.PushEvent | Prisma.EnumPushEventFieldRefInput<$PrismaModel>
+  in?: $Enums.PushEvent[]
+  notIn?: $Enums.PushEvent[]
+  not?: Prisma.NestedEnumPushEventFilter<$PrismaModel> | $Enums.PushEvent
+}
+
+export type NestedEnumPushEventWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PushEvent | Prisma.EnumPushEventFieldRefInput<$PrismaModel>
+  in?: $Enums.PushEvent[]
+  notIn?: $Enums.PushEvent[]
+  not?: Prisma.NestedEnumPushEventWithAggregatesFilter<$PrismaModel> | $Enums.PushEvent
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPushEventFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPushEventFilter<$PrismaModel>
 }
 
 export type NestedBoolFilter<$PrismaModel = never> = {

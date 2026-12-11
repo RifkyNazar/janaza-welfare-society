@@ -251,6 +251,7 @@ export type UserWhereInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionListRelationFilter
   employeePin?: Prisma.XOR<Prisma.EmployeePinCredentialNullableScalarRelationFilter, Prisma.EmployeePinCredentialWhereInput> | null
   employeeSessions?: Prisma.EmployeePinSessionListRelationFilter
+  staffSessions?: Prisma.StaffSessionListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -269,6 +270,7 @@ export type UserOrderByWithRelationInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionOrderByRelationAggregateInput
   employeePin?: Prisma.EmployeePinCredentialOrderByWithRelationInput
   employeeSessions?: Prisma.EmployeePinSessionOrderByRelationAggregateInput
+  staffSessions?: Prisma.StaffSessionOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -291,6 +293,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   pushSubscriptions?: Prisma.StaffPushSubscriptionListRelationFilter
   employeePin?: Prisma.XOR<Prisma.EmployeePinCredentialNullableScalarRelationFilter, Prisma.EmployeePinCredentialWhereInput> | null
   employeeSessions?: Prisma.EmployeePinSessionListRelationFilter
+  staffSessions?: Prisma.StaffSessionListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -338,6 +341,7 @@ export type UserCreateInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -356,6 +360,7 @@ export type UserUncheckedCreateInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -373,6 +378,7 @@ export type UserUpdateInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -391,6 +397,7 @@ export type UserUncheckedUpdateInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -508,6 +515,20 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutStaffSessionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffSessionsInput, Prisma.UserUncheckedCreateWithoutStaffSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStaffSessionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStaffSessionsInput, Prisma.UserUncheckedCreateWithoutStaffSessionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStaffSessionsInput
+  upsert?: Prisma.UserUpsertWithoutStaffSessionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStaffSessionsInput, Prisma.UserUpdateWithoutStaffSessionsInput>, Prisma.UserUncheckedUpdateWithoutStaffSessionsInput>
+}
+
 export type UserCreateNestedOneWithoutEmployeePinInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutEmployeePinInput, Prisma.UserUncheckedCreateWithoutEmployeePinInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutEmployeePinInput
@@ -612,6 +633,92 @@ export type UserUpdateOneWithoutTaskPhotosReviewedNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskPhotosReviewedInput, Prisma.UserUpdateWithoutTaskPhotosReviewedInput>, Prisma.UserUncheckedUpdateWithoutTaskPhotosReviewedInput>
 }
 
+export type UserCreateWithoutStaffSessionsInput = {
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  employeeSessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfile?: Prisma.EmployeeProfileCreateNestedOneWithoutUserInput
+  taskPhotosReviewed?: Prisma.TaskPhotoCreateNestedManyWithoutReviewedByAdminInput
+  donationsReviewed?: Prisma.DonationCreateNestedManyWithoutReviewedByInput
+  assignmentsCreated?: Prisma.TaskAssignmentCreateNestedManyWithoutAssignedByInput
+  pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
+  employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
+  employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutStaffSessionsInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  employeeSessionVersion?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedCreateNestedOneWithoutUserInput
+  taskPhotosReviewed?: Prisma.TaskPhotoUncheckedCreateNestedManyWithoutReviewedByAdminInput
+  donationsReviewed?: Prisma.DonationUncheckedCreateNestedManyWithoutReviewedByInput
+  assignmentsCreated?: Prisma.TaskAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+  pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+  employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
+  employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutStaffSessionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStaffSessionsInput, Prisma.UserUncheckedCreateWithoutStaffSessionsInput>
+}
+
+export type UserUpsertWithoutStaffSessionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStaffSessionsInput, Prisma.UserUncheckedUpdateWithoutStaffSessionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStaffSessionsInput, Prisma.UserUncheckedCreateWithoutStaffSessionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStaffSessionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStaffSessionsInput, Prisma.UserUncheckedUpdateWithoutStaffSessionsInput>
+}
+
+export type UserUpdateWithoutStaffSessionsInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  employeeSessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfile?: Prisma.EmployeeProfileUpdateOneWithoutUserNestedInput
+  taskPhotosReviewed?: Prisma.TaskPhotoUpdateManyWithoutReviewedByAdminNestedInput
+  donationsReviewed?: Prisma.DonationUpdateManyWithoutReviewedByNestedInput
+  assignmentsCreated?: Prisma.TaskAssignmentUpdateManyWithoutAssignedByNestedInput
+  pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
+  employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
+  employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStaffSessionsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  employeeSessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  employeeProfile?: Prisma.EmployeeProfileUncheckedUpdateOneWithoutUserNestedInput
+  taskPhotosReviewed?: Prisma.TaskPhotoUncheckedUpdateManyWithoutReviewedByAdminNestedInput
+  donationsReviewed?: Prisma.DonationUncheckedUpdateManyWithoutReviewedByNestedInput
+  assignmentsCreated?: Prisma.TaskAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+  pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
+  employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+}
+
 export type UserCreateWithoutEmployeePinInput = {
   email: string
   passwordHash: string
@@ -626,6 +733,7 @@ export type UserCreateWithoutEmployeePinInput = {
   assignmentsCreated?: Prisma.TaskAssignmentCreateNestedManyWithoutAssignedByInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeePinInput = {
@@ -643,6 +751,7 @@ export type UserUncheckedCreateWithoutEmployeePinInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeePinInput = {
@@ -675,6 +784,7 @@ export type UserUpdateWithoutEmployeePinInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUpdateManyWithoutAssignedByNestedInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeePinInput = {
@@ -692,6 +802,7 @@ export type UserUncheckedUpdateWithoutEmployeePinInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmployeeSessionsInput = {
@@ -708,6 +819,7 @@ export type UserCreateWithoutEmployeeSessionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentCreateNestedManyWithoutAssignedByInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeSessionsInput = {
@@ -725,6 +837,7 @@ export type UserUncheckedCreateWithoutEmployeeSessionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeSessionsInput = {
@@ -757,6 +870,7 @@ export type UserUpdateWithoutEmployeeSessionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUpdateManyWithoutAssignedByNestedInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeSessionsInput = {
@@ -774,6 +888,7 @@ export type UserUncheckedUpdateWithoutEmployeeSessionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPushSubscriptionsInput = {
@@ -790,6 +905,7 @@ export type UserCreateWithoutPushSubscriptionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentCreateNestedManyWithoutAssignedByInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
@@ -807,6 +923,7 @@ export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedCreateNestedManyWithoutAssignedByInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
@@ -839,6 +956,7 @@ export type UserUpdateWithoutPushSubscriptionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUpdateManyWithoutAssignedByNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
@@ -856,6 +974,7 @@ export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
   assignmentsCreated?: Prisma.TaskAssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutEmployeeProfileInput = {
@@ -872,6 +991,7 @@ export type UserCreateWithoutEmployeeProfileInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutEmployeeProfileInput = {
@@ -889,6 +1009,7 @@ export type UserUncheckedCreateWithoutEmployeeProfileInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutEmployeeProfileInput = {
@@ -921,6 +1042,7 @@ export type UserUpdateWithoutEmployeeProfileInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
@@ -938,6 +1060,7 @@ export type UserUncheckedUpdateWithoutEmployeeProfileInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutDonationsReviewedInput = {
@@ -954,6 +1077,7 @@ export type UserCreateWithoutDonationsReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutDonationsReviewedInput = {
@@ -971,6 +1095,7 @@ export type UserUncheckedCreateWithoutDonationsReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutDonationsReviewedInput = {
@@ -1003,6 +1128,7 @@ export type UserUpdateWithoutDonationsReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutDonationsReviewedInput = {
@@ -1020,6 +1146,7 @@ export type UserUncheckedUpdateWithoutDonationsReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutAssignmentsCreatedInput = {
@@ -1036,6 +1163,7 @@ export type UserCreateWithoutAssignmentsCreatedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutAssignmentsCreatedInput = {
@@ -1053,6 +1181,7 @@ export type UserUncheckedCreateWithoutAssignmentsCreatedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutAssignmentsCreatedInput = {
@@ -1085,6 +1214,7 @@ export type UserUpdateWithoutAssignmentsCreatedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignmentsCreatedInput = {
@@ -1102,6 +1232,7 @@ export type UserUncheckedUpdateWithoutAssignmentsCreatedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTaskPhotosReviewedInput = {
@@ -1118,6 +1249,7 @@ export type UserCreateWithoutTaskPhotosReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTaskPhotosReviewedInput = {
@@ -1135,6 +1267,7 @@ export type UserUncheckedCreateWithoutTaskPhotosReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedCreateNestedOneWithoutUserInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedCreateNestedManyWithoutUserInput
+  staffSessions?: Prisma.StaffSessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTaskPhotosReviewedInput = {
@@ -1167,6 +1300,7 @@ export type UserUpdateWithoutTaskPhotosReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTaskPhotosReviewedInput = {
@@ -1184,6 +1318,7 @@ export type UserUncheckedUpdateWithoutTaskPhotosReviewedInput = {
   pushSubscriptions?: Prisma.StaffPushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   employeePin?: Prisma.EmployeePinCredentialUncheckedUpdateOneWithoutUserNestedInput
   employeeSessions?: Prisma.EmployeePinSessionUncheckedUpdateManyWithoutUserNestedInput
+  staffSessions?: Prisma.StaffSessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1197,6 +1332,7 @@ export type UserCountOutputType = {
   assignmentsCreated: number
   pushSubscriptions: number
   employeeSessions: number
+  staffSessions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1205,6 +1341,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   assignmentsCreated?: boolean | UserCountOutputTypeCountAssignmentsCreatedArgs
   pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
   employeeSessions?: boolean | UserCountOutputTypeCountEmployeeSessionsArgs
+  staffSessions?: boolean | UserCountOutputTypeCountStaffSessionsArgs
 }
 
 /**
@@ -1252,6 +1389,13 @@ export type UserCountOutputTypeCountEmployeeSessionsArgs<ExtArgs extends runtime
   where?: Prisma.EmployeePinSessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStaffSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffSessionWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1269,6 +1413,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   employeePin?: boolean | Prisma.User$employeePinArgs<ExtArgs>
   employeeSessions?: boolean | Prisma.User$employeeSessionsArgs<ExtArgs>
+  staffSessions?: boolean | Prisma.User$staffSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1294,6 +1439,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   employeePin?: boolean | Prisma.User$employeePinArgs<ExtArgs>
   employeeSessions?: boolean | Prisma.User$employeeSessionsArgs<ExtArgs>
+  staffSessions?: boolean | Prisma.User$staffSessionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1307,6 +1453,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     pushSubscriptions: Prisma.$StaffPushSubscriptionPayload<ExtArgs>[]
     employeePin: Prisma.$EmployeePinCredentialPayload<ExtArgs> | null
     employeeSessions: Prisma.$EmployeePinSessionPayload<ExtArgs>[]
+    staffSessions: Prisma.$StaffSessionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1664,6 +1811,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffPushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   employeePin<T extends Prisma.User$employeePinArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employeePinArgs<ExtArgs>>): Prisma.Prisma__EmployeePinCredentialClient<runtime.Types.Result.GetResult<Prisma.$EmployeePinCredentialPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   employeeSessions<T extends Prisma.User$employeeSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$employeeSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmployeePinSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  staffSessions<T extends Prisma.User$staffSessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$staffSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2204,6 +2352,30 @@ export type User$employeeSessionsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.EmployeePinSessionScalarFieldEnum | Prisma.EmployeePinSessionScalarFieldEnum[]
+}
+
+/**
+ * User.staffSessions
+ */
+export type User$staffSessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffSession
+   */
+  select?: Prisma.StaffSessionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffSession
+   */
+  omit?: Prisma.StaffSessionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffSessionInclude<ExtArgs> | null
+  where?: Prisma.StaffSessionWhereInput
+  orderBy?: Prisma.StaffSessionOrderByWithRelationInput | Prisma.StaffSessionOrderByWithRelationInput[]
+  cursor?: Prisma.StaffSessionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffSessionScalarFieldEnum | Prisma.StaffSessionScalarFieldEnum[]
 }
 
 /**

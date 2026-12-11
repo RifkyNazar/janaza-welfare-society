@@ -14,6 +14,7 @@ test('service form category/service progression retains its submission fields an
     },
     '@/components/use-form-submission': { useFormSubmission: () => ({ showFeedback: true, onChange() {} }) },
     '@/components/public-language': { T: ({ text }) => text },
+    '@/components/push-notification-control': { PushNotificationControl: () => null },
     'next/link': ({ href, children }) => React.createElement('a', { href }, children),
     'next/dynamic': () => () => null,
     '@/app/actions/service-request': { submitServiceRequest() { throw new Error('No database access'); } },
@@ -21,7 +22,7 @@ test('service form category/service progression retains its submission fields an
     '@/components/download-request-pdf': { DownloadRequestPdf: () => null },
     '@/lib/service-options': loadServerModule('lib/service-options.ts'),
   });
-  const render = () => { hook = 0; return ServiceRequestForm(); };
+  const render = () => { hook = 0; return ServiceRequestForm({}); };
   function all(element, type) {
     if (!element || typeof element !== 'object') return [];
     return [...(element.type === type ? [element] : []), ...React.Children.toArray(element.props?.children).flatMap(child => all(child, type))];

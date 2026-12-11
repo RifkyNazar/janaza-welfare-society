@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadServerModule } from "./load-server-module.mjs";
+import { randomBytes } from "node:crypto";
 
 const cache = { revalidatePath() {} };
 const admin = { requireAdmin: async () => ({ user: { id: "1" } }) };
@@ -21,25 +22,44 @@ test("tracking uses BOTH credentials and exposes only its existing public projec
   assert.equal(result.result, undefined);
   assert.equal(result.error, "We could not find a request matching those details.");
 });
-test("public submission still generates unique codes and records NEW requests", async () => {
+test("repeated public submissions return one confirmation and schedule one delivery", async () => {
   const serviceOptions = loadServerModule("lib/service-options.ts");
   const records = [];
-  const prisma = { serviceRequest: { create: async ({ data }) => {
-    records.push(data);
-    return { ...data, id: records.length, createdAt: new Date(), serviceSelections: data.serviceSelections.create };
-  } } };
+  class Duplicate extends Error { code = "P2002"; }
+  let scheduled = 0;
+  const prisma = { serviceRequest: {
+    create: async ({ data }) => {
+      if (records.some((row) => row.submissionDigest === data.submissionDigest)) throw new Duplicate();
+      const row = { ...data, id: records.length + 1, createdAt: new Date(), serviceSelections: data.serviceSelections.create };
+      records.push(row);
+      return row;
+    },
+    findUnique: async ({ where }) => records.find((row) => row.submissionDigest === where.submissionDigest),
+  } };
   prisma.$transaction = callback => callback(prisma);
   const actions = loadServerModule("app/actions/service-request.ts", {
     "next/cache": cache,
-    "@/generated/prisma/client": { Prisma: {} }, "@/lib/prisma": { prisma },
+    "next/server": { after() { scheduled++; } },
+    "@/lib/notifications/push": { recordPushDeliveries: async () => {} },
+    "@/lib/notifications/push-device": {},
+    "@/generated/prisma/client": { Prisma: { PrismaClientKnownRequestError: Duplicate } }, "@/lib/prisma": { prisma },
     "@/lib/service-options": serviceOptions,
     "@/lib/rate-limit": { consumeRateLimit: async () => ({ allowed: true }) },
     "@/lib/notifications": { notifyStaffOfNewServiceRequest: async () => {} },
     "@/lib/request-confirmation-pdf": { createRequestConfirmationPdf: async () => Buffer.from("test") },
   });
   const data = () => form({ requesterName: "Unit test", mobileNumber: "0771234567", area: "Test area", serviceCategory: "JANAZAH", serviceCodes: "JANAZAH_KAFAN" });
-  const first = await actions.submitServiceRequest({}, data());
-  const second = await actions.submitServiceRequest({}, data());
+  const submission = () => {
+    const fields = data();
+    fields.set("submissionToken", randomBytes(32).toString("base64url"));
+    return fields;
+  };
+  const firstForm = submission();
+  const [first, replay] = await Promise.all([actions.submitServiceRequest({}, firstForm), actions.submitServiceRequest({}, firstForm)]);
+  assert.deepEqual(first, replay);
+  assert.equal(records.length, 1);
+  assert.equal(scheduled, 1);
+  const second = await actions.submitServiceRequest({}, submission());
   assert.match(first.requestCode, /^JWS-REQ-\d{4}-[A-F0-9]{10}$/);
   assert.notEqual(first.requestCode, second.requestCode);
   assert.ok(records.every(record => record.status === "NEW"));

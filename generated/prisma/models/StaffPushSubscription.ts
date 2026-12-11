@@ -41,6 +41,7 @@ export type StaffPushSubscriptionMinAggregateOutputType = {
   p256dh: string | null
   auth: string | null
   userAgent: string | null
+  deviceDigest: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +53,7 @@ export type StaffPushSubscriptionMaxAggregateOutputType = {
   p256dh: string | null
   auth: string | null
   userAgent: string | null
+  deviceDigest: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +65,7 @@ export type StaffPushSubscriptionCountAggregateOutputType = {
   p256dh: number
   auth: number
   userAgent: number
+  deviceDigest: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -84,6 +87,7 @@ export type StaffPushSubscriptionMinAggregateInputType = {
   p256dh?: true
   auth?: true
   userAgent?: true
+  deviceDigest?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +99,7 @@ export type StaffPushSubscriptionMaxAggregateInputType = {
   p256dh?: true
   auth?: true
   userAgent?: true
+  deviceDigest?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type StaffPushSubscriptionCountAggregateInputType = {
   p256dh?: true
   auth?: true
   userAgent?: true
+  deviceDigest?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +210,7 @@ export type StaffPushSubscriptionGroupByOutputType = {
   p256dh: string
   auth: string
   userAgent: string | null
+  deviceDigest: string | null
   createdAt: Date
   updatedAt: Date
   _count: StaffPushSubscriptionCountAggregateOutputType | null
@@ -238,6 +245,7 @@ export type StaffPushSubscriptionWhereInput = {
   p256dh?: Prisma.StringFilter<"StaffPushSubscription"> | string
   auth?: Prisma.StringFilter<"StaffPushSubscription"> | string
   userAgent?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
+  deviceDigest?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -250,6 +258,7 @@ export type StaffPushSubscriptionOrderByWithRelationInput = {
   p256dh?: Prisma.SortOrder
   auth?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceDigest?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -266,6 +275,7 @@ export type StaffPushSubscriptionWhereUniqueInput = Prisma.AtLeast<{
   p256dh?: Prisma.StringFilter<"StaffPushSubscription"> | string
   auth?: Prisma.StringFilter<"StaffPushSubscription"> | string
   userAgent?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
+  deviceDigest?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -278,6 +288,7 @@ export type StaffPushSubscriptionOrderByWithAggregationInput = {
   p256dh?: Prisma.SortOrder
   auth?: Prisma.SortOrder
   userAgent?: Prisma.SortOrderInput | Prisma.SortOrder
+  deviceDigest?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StaffPushSubscriptionCountOrderByAggregateInput
@@ -297,6 +308,7 @@ export type StaffPushSubscriptionScalarWhereWithAggregatesInput = {
   p256dh?: Prisma.StringWithAggregatesFilter<"StaffPushSubscription"> | string
   auth?: Prisma.StringWithAggregatesFilter<"StaffPushSubscription"> | string
   userAgent?: Prisma.StringNullableWithAggregatesFilter<"StaffPushSubscription"> | string | null
+  deviceDigest?: Prisma.StringNullableWithAggregatesFilter<"StaffPushSubscription"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"StaffPushSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StaffPushSubscription"> | Date | string
 }
@@ -307,6 +319,7 @@ export type StaffPushSubscriptionCreateInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutPushSubscriptionsInput
@@ -319,6 +332,7 @@ export type StaffPushSubscriptionUncheckedCreateInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -329,6 +343,7 @@ export type StaffPushSubscriptionUpdateInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput
@@ -341,6 +356,7 @@ export type StaffPushSubscriptionUncheckedUpdateInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -352,6 +368,7 @@ export type StaffPushSubscriptionCreateManyInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -362,6 +379,7 @@ export type StaffPushSubscriptionUpdateManyMutationInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -373,6 +391,7 @@ export type StaffPushSubscriptionUncheckedUpdateManyInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -400,6 +419,7 @@ export type StaffPushSubscriptionCountOrderByAggregateInput = {
   p256dh?: Prisma.SortOrder
   auth?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  deviceDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -415,6 +435,7 @@ export type StaffPushSubscriptionMaxOrderByAggregateInput = {
   p256dh?: Prisma.SortOrder
   auth?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  deviceDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -426,6 +447,7 @@ export type StaffPushSubscriptionMinOrderByAggregateInput = {
   p256dh?: Prisma.SortOrder
   auth?: Prisma.SortOrder
   userAgent?: Prisma.SortOrder
+  deviceDigest?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -482,6 +504,7 @@ export type StaffPushSubscriptionCreateWithoutUserInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -492,6 +515,7 @@ export type StaffPushSubscriptionUncheckedCreateWithoutUserInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -532,6 +556,7 @@ export type StaffPushSubscriptionScalarWhereInput = {
   p256dh?: Prisma.StringFilter<"StaffPushSubscription"> | string
   auth?: Prisma.StringFilter<"StaffPushSubscription"> | string
   userAgent?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
+  deviceDigest?: Prisma.StringNullableFilter<"StaffPushSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"StaffPushSubscription"> | Date | string
 }
@@ -542,6 +567,7 @@ export type StaffPushSubscriptionCreateManyUserInput = {
   p256dh: string
   auth: string
   userAgent?: string | null
+  deviceDigest?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -552,6 +578,7 @@ export type StaffPushSubscriptionUpdateWithoutUserInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -562,6 +589,7 @@ export type StaffPushSubscriptionUncheckedUpdateWithoutUserInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -572,6 +600,7 @@ export type StaffPushSubscriptionUncheckedUpdateManyWithoutUserInput = {
   p256dh?: Prisma.StringFieldUpdateOperationsInput | string
   auth?: Prisma.StringFieldUpdateOperationsInput | string
   userAgent?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deviceDigest?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -585,6 +614,7 @@ export type StaffPushSubscriptionSelect<ExtArgs extends runtime.Types.Extensions
   p256dh?: boolean
   auth?: boolean
   userAgent?: boolean
+  deviceDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -599,11 +629,12 @@ export type StaffPushSubscriptionSelectScalar = {
   p256dh?: boolean
   auth?: boolean
   userAgent?: boolean
+  deviceDigest?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StaffPushSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "endpoint" | "p256dh" | "auth" | "userAgent" | "createdAt" | "updatedAt", ExtArgs["result"]["staffPushSubscription"]>
+export type StaffPushSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "endpoint" | "p256dh" | "auth" | "userAgent" | "deviceDigest" | "createdAt" | "updatedAt", ExtArgs["result"]["staffPushSubscription"]>
 export type StaffPushSubscriptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -620,6 +651,7 @@ export type $StaffPushSubscriptionPayload<ExtArgs extends runtime.Types.Extensio
     p256dh: string
     auth: string
     userAgent: string | null
+    deviceDigest: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["staffPushSubscription"]>
@@ -998,6 +1030,7 @@ export interface StaffPushSubscriptionFieldRefs {
   readonly p256dh: Prisma.FieldRef<"StaffPushSubscription", 'String'>
   readonly auth: Prisma.FieldRef<"StaffPushSubscription", 'String'>
   readonly userAgent: Prisma.FieldRef<"StaffPushSubscription", 'String'>
+  readonly deviceDigest: Prisma.FieldRef<"StaffPushSubscription", 'String'>
   readonly createdAt: Prisma.FieldRef<"StaffPushSubscription", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"StaffPushSubscription", 'DateTime'>
 }

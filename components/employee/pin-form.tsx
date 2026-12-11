@@ -10,7 +10,7 @@ import { REMEMBERED_EMPLOYEE_SESSION_DAYS } from "@/lib/employee-session-duratio
 export function EmployeePinForm() {
   const [state, action, pending] = useActionState(employeeLogin, {});
   const submission = useFormSubmission(state, pending);
-  return <form action={action} onSubmit={submission.onSubmit} onChange={submission.onChange} className="space-y-5 rounded-2xl border border-border bg-white p-6 sm:p-8">
+  return <form data-staff-auth action={action} onSubmit={submission.onSubmit} onChange={submission.onChange} className="space-y-5 rounded-2xl border border-border bg-white p-6 sm:p-8">
     <label className="block text-sm font-semibold"><T text="Phone Number" />
       <input disabled={pending} key={state.values?.phone} name="phone" type="tel" autoComplete="tel" maxLength={32} defaultValue={state.values?.phone} required className="employee-form-input mt-2" />
     </label>

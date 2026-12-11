@@ -398,11 +398,14 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  StaffSession: 'StaffSession',
   EmployeePinCredential: 'EmployeePinCredential',
   EmployeePinSession: 'EmployeePinSession',
   EmployeePhoneRegistrationLock: 'EmployeePhoneRegistrationLock',
   EmployeeAuthThrottle: 'EmployeeAuthThrottle',
   StaffPushSubscription: 'StaffPushSubscription',
+  CustomerPushSubscription: 'CustomerPushSubscription',
+  PushDelivery: 'PushDelivery',
   EmployeeProfile: 'EmployeeProfile',
   ServiceRequest: 'ServiceRequest',
   RequestServiceSelection: 'RequestServiceSelection',
@@ -431,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "employeePinCredential" | "employeePinSession" | "employeePhoneRegistrationLock" | "employeeAuthThrottle" | "staffPushSubscription" | "employeeProfile" | "serviceRequest" | "requestServiceSelection" | "vehicle" | "donation" | "taskAssignment" | "advertisement" | "taskPhoto" | "operation" | "activityMedia" | "heroMedia" | "operationalTeamMember" | "operationPhoto"
+    modelProps: "user" | "staffSession" | "employeePinCredential" | "employeePinSession" | "employeePhoneRegistrationLock" | "employeeAuthThrottle" | "staffPushSubscription" | "customerPushSubscription" | "pushDelivery" | "employeeProfile" | "serviceRequest" | "requestServiceSelection" | "vehicle" | "donation" | "taskAssignment" | "advertisement" | "taskPhoto" | "operation" | "activityMedia" | "heroMedia" | "operationalTeamMember" | "operationPhoto"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -498,6 +501,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    StaffSession: {
+      payload: Prisma.$StaffSessionPayload<ExtArgs>
+      fields: Prisma.StaffSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        findMany: {
+          args: Prisma.StaffSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>[]
+        }
+        create: {
+          args: Prisma.StaffSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        createMany: {
+          args: Prisma.StaffSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.StaffSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        update: {
+          args: Prisma.StaffSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.StaffSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffSession>
+        }
+        groupBy: {
+          args: Prisma.StaffSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -828,6 +897,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.StaffPushSubscriptionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.StaffPushSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CustomerPushSubscription: {
+      payload: Prisma.$CustomerPushSubscriptionPayload<ExtArgs>
+      fields: Prisma.CustomerPushSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CustomerPushSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CustomerPushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.CustomerPushSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CustomerPushSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.CustomerPushSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.CustomerPushSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.CustomerPushSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CustomerPushSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.CustomerPushSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CustomerPushSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CustomerPushSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CustomerPushSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CustomerPushSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.CustomerPushSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCustomerPushSubscription>
+        }
+        groupBy: {
+          args: Prisma.CustomerPushSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerPushSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CustomerPushSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CustomerPushSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    PushDelivery: {
+      payload: Prisma.$PushDeliveryPayload<ExtArgs>
+      fields: Prisma.PushDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PushDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PushDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.PushDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PushDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.PushDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.PushDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.PushDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PushDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        update: {
+          args: Prisma.PushDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.PushDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PushDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PushDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.PushDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePushDelivery>
+        }
+        groupBy: {
+          args: Prisma.PushDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PushDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushDeliveryCountAggregateOutputType> | number
         }
       }
     }
@@ -1742,6 +1943,15 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const StaffSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  expiresAt: 'expiresAt'
+} as const
+
+export type StaffSessionScalarFieldEnum = (typeof StaffSessionScalarFieldEnum)[keyof typeof StaffSessionScalarFieldEnum]
+
+
 export const EmployeePinCredentialScalarFieldEnum = {
   userId: 'userId',
   phone: 'phone',
@@ -1789,11 +1999,37 @@ export const StaffPushSubscriptionScalarFieldEnum = {
   p256dh: 'p256dh',
   auth: 'auth',
   userAgent: 'userAgent',
+  deviceDigest: 'deviceDigest',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type StaffPushSubscriptionScalarFieldEnum = (typeof StaffPushSubscriptionScalarFieldEnum)[keyof typeof StaffPushSubscriptionScalarFieldEnum]
+
+
+export const CustomerPushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  deviceDigest: 'deviceDigest',
+  expiresAt: 'expiresAt'
+} as const
+
+export type CustomerPushSubscriptionScalarFieldEnum = (typeof CustomerPushSubscriptionScalarFieldEnum)[keyof typeof CustomerPushSubscriptionScalarFieldEnum]
+
+
+export const PushDeliveryScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  resourceId: 'resourceId',
+  deviceId: 'deviceId',
+  attempts: 'attempts',
+  nextAttempt: 'nextAttempt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type PushDeliveryScalarFieldEnum = (typeof PushDeliveryScalarFieldEnum)[keyof typeof PushDeliveryScalarFieldEnum]
 
 
 export const EmployeeProfileScalarFieldEnum = {
@@ -1817,6 +2053,7 @@ export type EmployeeProfileScalarFieldEnum = (typeof EmployeeProfileScalarFieldE
 export const ServiceRequestScalarFieldEnum = {
   id: 'id',
   requestCode: 'requestCode',
+  submissionDigest: 'submissionDigest',
   requesterName: 'requesterName',
   mobileNumber: 'mobileNumber',
   alternativeNumber: 'alternativeNumber',
@@ -2030,6 +2267,13 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
+export const StaffSessionOrderByRelevanceFieldEnum = {
+  id: 'id'
+} as const
+
+export type StaffSessionOrderByRelevanceFieldEnum = (typeof StaffSessionOrderByRelevanceFieldEnum)[keyof typeof StaffSessionOrderByRelevanceFieldEnum]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -2073,10 +2317,30 @@ export const StaffPushSubscriptionOrderByRelevanceFieldEnum = {
   endpoint: 'endpoint',
   p256dh: 'p256dh',
   auth: 'auth',
-  userAgent: 'userAgent'
+  userAgent: 'userAgent',
+  deviceDigest: 'deviceDigest'
 } as const
 
 export type StaffPushSubscriptionOrderByRelevanceFieldEnum = (typeof StaffPushSubscriptionOrderByRelevanceFieldEnum)[keyof typeof StaffPushSubscriptionOrderByRelevanceFieldEnum]
+
+
+export const CustomerPushSubscriptionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  deviceDigest: 'deviceDigest'
+} as const
+
+export type CustomerPushSubscriptionOrderByRelevanceFieldEnum = (typeof CustomerPushSubscriptionOrderByRelevanceFieldEnum)[keyof typeof CustomerPushSubscriptionOrderByRelevanceFieldEnum]
+
+
+export const PushDeliveryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  deviceId: 'deviceId'
+} as const
+
+export type PushDeliveryOrderByRelevanceFieldEnum = (typeof PushDeliveryOrderByRelevanceFieldEnum)[keyof typeof PushDeliveryOrderByRelevanceFieldEnum]
 
 
 export const EmployeeProfileOrderByRelevanceFieldEnum = {
@@ -2093,6 +2357,7 @@ export type EmployeeProfileOrderByRelevanceFieldEnum = (typeof EmployeeProfileOr
 
 export const ServiceRequestOrderByRelevanceFieldEnum = {
   requestCode: 'requestCode',
+  submissionDigest: 'submissionDigest',
   requesterName: 'requesterName',
   mobileNumber: 'mobileNumber',
   alternativeNumber: 'alternativeNumber',
@@ -2239,6 +2504,13 @@ export type EnumAccountStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
+
+
+/**
+ * Reference to a field of type 'PushEvent'
+ */
+export type EnumPushEventFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PushEvent'>
+
 
 
 /**
@@ -2469,11 +2741,14 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  staffSession?: Prisma.StaffSessionOmit
   employeePinCredential?: Prisma.EmployeePinCredentialOmit
   employeePinSession?: Prisma.EmployeePinSessionOmit
   employeePhoneRegistrationLock?: Prisma.EmployeePhoneRegistrationLockOmit
   employeeAuthThrottle?: Prisma.EmployeeAuthThrottleOmit
   staffPushSubscription?: Prisma.StaffPushSubscriptionOmit
+  customerPushSubscription?: Prisma.CustomerPushSubscriptionOmit
+  pushDelivery?: Prisma.PushDeliveryOmit
   employeeProfile?: Prisma.EmployeeProfileOmit
   serviceRequest?: Prisma.ServiceRequestOmit
   requestServiceSelection?: Prisma.RequestServiceSelectionOmit

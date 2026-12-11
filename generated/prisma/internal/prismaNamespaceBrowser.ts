@@ -52,11 +52,14 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  StaffSession: 'StaffSession',
   EmployeePinCredential: 'EmployeePinCredential',
   EmployeePinSession: 'EmployeePinSession',
   EmployeePhoneRegistrationLock: 'EmployeePhoneRegistrationLock',
   EmployeeAuthThrottle: 'EmployeeAuthThrottle',
   StaffPushSubscription: 'StaffPushSubscription',
+  CustomerPushSubscription: 'CustomerPushSubscription',
+  PushDelivery: 'PushDelivery',
   EmployeeProfile: 'EmployeeProfile',
   ServiceRequest: 'ServiceRequest',
   RequestServiceSelection: 'RequestServiceSelection',
@@ -100,6 +103,15 @@ export const UserScalarFieldEnum = {
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const StaffSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  expiresAt: 'expiresAt'
+} as const
+
+export type StaffSessionScalarFieldEnum = (typeof StaffSessionScalarFieldEnum)[keyof typeof StaffSessionScalarFieldEnum]
 
 
 export const EmployeePinCredentialScalarFieldEnum = {
@@ -149,11 +161,37 @@ export const StaffPushSubscriptionScalarFieldEnum = {
   p256dh: 'p256dh',
   auth: 'auth',
   userAgent: 'userAgent',
+  deviceDigest: 'deviceDigest',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type StaffPushSubscriptionScalarFieldEnum = (typeof StaffPushSubscriptionScalarFieldEnum)[keyof typeof StaffPushSubscriptionScalarFieldEnum]
+
+
+export const CustomerPushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  deviceDigest: 'deviceDigest',
+  expiresAt: 'expiresAt'
+} as const
+
+export type CustomerPushSubscriptionScalarFieldEnum = (typeof CustomerPushSubscriptionScalarFieldEnum)[keyof typeof CustomerPushSubscriptionScalarFieldEnum]
+
+
+export const PushDeliveryScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  resourceId: 'resourceId',
+  deviceId: 'deviceId',
+  attempts: 'attempts',
+  nextAttempt: 'nextAttempt',
+  expiresAt: 'expiresAt'
+} as const
+
+export type PushDeliveryScalarFieldEnum = (typeof PushDeliveryScalarFieldEnum)[keyof typeof PushDeliveryScalarFieldEnum]
 
 
 export const EmployeeProfileScalarFieldEnum = {
@@ -177,6 +215,7 @@ export type EmployeeProfileScalarFieldEnum = (typeof EmployeeProfileScalarFieldE
 export const ServiceRequestScalarFieldEnum = {
   id: 'id',
   requestCode: 'requestCode',
+  submissionDigest: 'submissionDigest',
   requesterName: 'requesterName',
   mobileNumber: 'mobileNumber',
   alternativeNumber: 'alternativeNumber',
@@ -390,6 +429,13 @@ export const UserOrderByRelevanceFieldEnum = {
 export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
 
 
+export const StaffSessionOrderByRelevanceFieldEnum = {
+  id: 'id'
+} as const
+
+export type StaffSessionOrderByRelevanceFieldEnum = (typeof StaffSessionOrderByRelevanceFieldEnum)[keyof typeof StaffSessionOrderByRelevanceFieldEnum]
+
+
 export const NullsOrder = {
   first: 'first',
   last: 'last'
@@ -433,10 +479,30 @@ export const StaffPushSubscriptionOrderByRelevanceFieldEnum = {
   endpoint: 'endpoint',
   p256dh: 'p256dh',
   auth: 'auth',
-  userAgent: 'userAgent'
+  userAgent: 'userAgent',
+  deviceDigest: 'deviceDigest'
 } as const
 
 export type StaffPushSubscriptionOrderByRelevanceFieldEnum = (typeof StaffPushSubscriptionOrderByRelevanceFieldEnum)[keyof typeof StaffPushSubscriptionOrderByRelevanceFieldEnum]
+
+
+export const CustomerPushSubscriptionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  deviceDigest: 'deviceDigest'
+} as const
+
+export type CustomerPushSubscriptionOrderByRelevanceFieldEnum = (typeof CustomerPushSubscriptionOrderByRelevanceFieldEnum)[keyof typeof CustomerPushSubscriptionOrderByRelevanceFieldEnum]
+
+
+export const PushDeliveryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  deviceId: 'deviceId'
+} as const
+
+export type PushDeliveryOrderByRelevanceFieldEnum = (typeof PushDeliveryOrderByRelevanceFieldEnum)[keyof typeof PushDeliveryOrderByRelevanceFieldEnum]
 
 
 export const EmployeeProfileOrderByRelevanceFieldEnum = {
@@ -453,6 +519,7 @@ export type EmployeeProfileOrderByRelevanceFieldEnum = (typeof EmployeeProfileOr
 
 export const ServiceRequestOrderByRelevanceFieldEnum = {
   requestCode: 'requestCode',
+  submissionDigest: 'submissionDigest',
   requesterName: 'requesterName',
   mobileNumber: 'mobileNumber',
   alternativeNumber: 'alternativeNumber',

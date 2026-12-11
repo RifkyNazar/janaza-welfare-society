@@ -12,7 +12,7 @@ export function LoginForm() {
 
   return (
     <div className="rounded-2xl border border-border bg-white p-6 shadow-[0_14px_40px_rgba(16,42,42,0.08)] sm:p-8">
-      <form action={formAction} className="space-y-5">
+      <form data-staff-auth action={formAction} className="space-y-5">
         <div>
           <label htmlFor="employee-identifier" className="block text-sm font-semibold text-foreground"><T text="Email or Employee ID" /></label>
           <input key={state.values?.identifier} id="employee-identifier" name="identifier" type="text" autoComplete="username" required defaultValue={state.values?.identifier} className="employee-form-input mt-2" />

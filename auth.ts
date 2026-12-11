@@ -7,9 +7,11 @@ import { redirect } from "next/navigation";
 import type { NextRequest } from "next/server";
 import type { AccountStatus, UserRole } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
+import { revokeStaffPushDevice } from "@/lib/notifications/push-device";
 import { consumeRateLimit } from "@/lib/rate-limit";
 import { authenticateEmployee, getEmployeeSessionExpiry, revokeEmployeeSession } from "@/lib/employee-pin";
-import { employeeCookieScope, isSessionCookie, withEmployeeCookieExpiry } from "@/lib/employee-session-cookie";
+import { employeeCookieScope, isSessionCookie, withEmployeeCookieExpiry, withoutSessionCookieWrites } from "@/lib/employee-session-cookie";
+import { createStaffSession, getStaffSessionExpiry, revokeStaffSession, staffSessionSeconds } from "@/lib/staff-session";
 
 const INVALID_PASSWORD_HASH = "$2b$12$9Q4M4wJ0RnF4XG8it8tN9uPpXrCOJry09KQQZURawW9CrZdcNAcRi";
 
@@ -18,7 +20,7 @@ const nextAuth = NextAuth({
   secret: process.env.AUTH_SECRET,
   debug: false,
   useSecureCookies: secureCookies,
-  session: { strategy: "jwt", maxAge: 30 * 24 * 60 * 60 },
+  session: { strategy: "jwt", maxAge: staffSessionSeconds },
   jwt: {
     async decode(options) {
       const token = await decode(options);
@@ -105,9 +107,19 @@ const nextAuth = NextAuth({
     }),
   ],
   events: {
+    async signIn({ user }) {
+      await revokeStaffPushDevice(Number(user.id));
+    },
     async signOut(message) {
-      if ("token" in message && typeof message.token?.employeeSession === "string") {
-        await revokeEmployeeSession(message.token.employeeSession);
+      try {
+        if ("token" in message && typeof message.token?.staffSession === "string") {
+          await revokeStaffSession(message.token.staffSession);
+        }
+        if ("token" in message && typeof message.token?.employeeSession === "string") {
+          await revokeEmployeeSession(message.token.employeeSession);
+        }
+      } finally {
+        await revokeStaffPushDevice();
       }
     },
   },
@@ -134,6 +146,11 @@ const nextAuth = NextAuth({
         token.fullName = user.fullName;
         token.employeeSession = user.employeeSession;
         token.employeeSessionExpiresAt = user.employeeSessionExpiresAt;
+        if (user.role === "ADMIN" || user.role === "SUPERVISOR") {
+          const session = await createStaffSession(Number(user.id));
+          token.staffSession = session.secret;
+          token.staffSessionExpiresAt = session.expiresAt.getTime();
+        }
         return token;
       }
       const id = Number(token.id);
@@ -145,8 +162,10 @@ const nextAuth = NextAuth({
         token.employeeSessionExpiresAt = expiry.getTime();
         return token;
       }
-      const current = await prisma.user.findUnique({ where: { id }, select: { role: true, status: true } });
-      if (!current || current.status !== "APPROVED" || current.role !== token.role) return null;
+      if ((token.role !== "ADMIN" && token.role !== "SUPERVISOR") || typeof token.staffSession !== "string") return null;
+      const expiry = await getStaffSessionExpiry(token.staffSession, id, token.role);
+      if (!expiry) return null;
+      token.staffSessionExpiresAt = expiry.getTime();
       return token;
     },
     session({ session, token }) {
@@ -155,8 +174,9 @@ const nextAuth = NextAuth({
       session.user.status = token.status as AccountStatus;
       session.user.employeeProfileId = token.employeeProfileId as number | null;
       session.user.fullName = token.fullName as string | null;
-      return token.role === "EMPLOYEE" && typeof token.employeeSessionExpiresAt === "number"
-        ? { ...session, expires: new Date(token.employeeSessionExpiresAt).toISOString() }
+      const expiry = token.role === "EMPLOYEE" ? token.employeeSessionExpiresAt : token.staffSessionExpiresAt;
+      return typeof expiry === "number"
+        ? { ...session, expires: new Date(expiry).toISOString() }
         : session;
     },
     authorized({ auth: session, request }) {
@@ -173,9 +193,13 @@ const nextAuth = NextAuth({
 });
 
 export const { auth, signOut } = nextAuth;
+async function handleAuthRequest(request: NextRequest, handler: typeof nextAuth.handlers.GET) {
+  const response = await withEmployeeCookieExpiry(() => handler(request));
+  return request.nextUrl.pathname.endsWith("/session") ? withoutSessionCookieWrites(response) : response;
+}
 export const handlers = {
-  GET: (request: NextRequest) => withEmployeeCookieExpiry(() => nextAuth.handlers.GET(request)),
-  POST: (request: NextRequest) => withEmployeeCookieExpiry(() => nextAuth.handlers.POST(request)),
+  GET: (request: NextRequest) => handleAuthRequest(request, nextAuth.handlers.GET),
+  POST: (request: NextRequest) => handleAuthRequest(request, nextAuth.handlers.POST),
 };
 
 export async function signIn(...args: Parameters<typeof nextAuth.signIn>) {
