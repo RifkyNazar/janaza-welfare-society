@@ -1,10 +1,14 @@
 import { T } from "@/components/public-language";
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-metadata";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { vehicleImageSrc } from "@/lib/vehicle-image-storage";
 
-export const metadata: Metadata = { title: "Our Service Vehicles | Janaza Welfare Society", description: "Vehicles supporting Janaza services and community assistance." };
+export const metadata = publicMetadata(
+  "/vehicles",
+  "Our Service Vehicles",
+  "Vehicles supporting Janaza services and community assistance.",
+);
 export const dynamic = "force-dynamic";
 
 export default async function VehiclesPage() {

@@ -8,9 +8,12 @@ for(const route of routes){
   const response=await fetch(base+route,{redirect:'manual'});
   const html=await response.text();
   const protectedRoute=/^\/(admin|employee|supervisor)(\/|$)/.test(route)&&route!='/admin/login';
-  const expected=protectedRoute?[302,303,307,308]:[200];
-  if(!expected.includes(response.status)) failures++;
-  console.log(route,response.status,response.headers.get('location')?.split('?')[0]||'',expected.includes(response.status)?'PASS':'FAIL');
+  const location=response.headers.get('location');
+  const valid=route==='/employee-access'
+    ? response.status===307 && location==='/employee-access/login'
+    : protectedRoute ? [302,303,307,308].includes(response.status) : response.status===200;
+  if(!valid) failures++;
+  console.log(route,response.status,location?.split('?')[0]||'',valid?'PASS':'FAIL');
   if(!protectedRoute)for(const match of html.matchAll(/href="(\/[^"?#]*)[^\"]*"/g))if(!match[1].startsWith('/_next/'))links.add(match[1]);
 }
 for(const link of links){if(routes.includes(link))continue; const response=await fetch(base+link,{redirect:'manual'});if(response.status>=400)failures++;console.log('discovered link',link,response.status);}

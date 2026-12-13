@@ -59,7 +59,8 @@ const pin = "001234";
 const replacement = "004321";
 const profile = { fullName: "Integration test employee", phone, position: "Coordinator" };
 const submitEmployee = (http, number) => http.submit(createPath, 'name="code"', { ...profile, phone: number, code: pin });
-const loginEmployee = (http, code) => http.submit("/employee-access/login", 'name="pin"', { phone, pin: code });
+const loginEmployee = (http, code, remember = false) =>
+  http.submit("/employee-access/login", 'name="pin"', { phone, pin: code, remember: remember ? "on" : "off" });
 const identifier = randomBytes(8).toString("hex");
 const email = `employee-db-test-${identifier}@example.invalid`;
 const supervisorEmail = `supervisor-db-test-${identifier}@example.invalid`;
@@ -94,6 +95,16 @@ try {
   console.log("PASS simultaneous submissions with equivalent phones commit one Argon2id credential");
 
   assert.equal((await loginEmployee(employee, pin)).path, "/employee");
+  assert.equal((await loginEmployee(client(), pin, true)).path, "/employee");
+  const sessions = await db.query(
+    "SELECT TIMESTAMPDIFF(SECOND, UTC_TIMESTAMP(), expiresAt) AS lifetime FROM EmployeePinSession WHERE userId=? ORDER BY expiresAt",
+    [userId],
+  );
+  assert.equal(sessions.length, 2);
+  for (const [index, hours] of [12, 90 * 24].entries()) {
+    assert.ok(Math.abs(Number(sessions[index].lifetime) - hours * 3600) < 60);
+  }
+  console.log("PASS standard and remembered employee session deadlines");
   assert.equal((await employee.request("/employee")).code, 200);
   assert.equal((await employee.request(createPath)).path, "/employee");
   const edit = await admin.submit("/admin/employees/" + userId, 'name="code"', { ...profile, code: replacement });

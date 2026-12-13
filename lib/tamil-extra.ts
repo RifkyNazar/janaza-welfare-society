@@ -17,7 +17,7 @@ export const tamilExtra = {
   "Janazah, Patient, Hospital Transportation": "ஜனாஸா, நோயாளர், வைத்தியசாலை போக்குவரத்து",
   "The people. The purpose.": "மக்களும் நோக்கமும்.", "Local people.": "உள்ளூர் மக்கள்.", "Shared responsibility.": "பகிர்ந்த பொறுப்பு.",
   "Community leadership, dedicated people and service vehicles. Together, supporting families with dignity.": "சமூகத் தலைமைத்துவம், அர்ப்பணிப்புள்ள மக்கள், சேவை வாகனங்கள். குடும்பங்களுக்கு கண்ணியமான உதவி.",
-  "Vehicle photo coming soon": "வாகனப் படம் விரைவில்", "Supporting every journey.": "ஒவ்வொரு பயணத்திற்கும் ஆதரவு.",
+  "Vehicle photo unavailable": "வாகனப் படம் கிடைக்கவில்லை", "Supporting every journey.": "ஒவ்வொரு பயணத்திற்கும் ஆதரவு.",
   "Public vehicle information will appear as it becomes available.": "வாகனத் தகவல்கள் கிடைக்கும்போது இங்கு இடம்பெறும்.",
   "Our service vehicles": "எமது சேவை வாகனங்கள்", "Rooted in our community. Guided by care.": "சமூகத்தில் வேரூன்றி, அக்கறையுடன் வழிநடத்தப்படுகிறோம்.", "About JWS": "சங்கம் பற்றி",
   "Share the details below so our team can understand the support you need.": "உங்களுக்குத் தேவையான உதவியைப் புரிந்துகொள்ள கீழுள்ள விவரங்களைப் பகிரவும்.",
@@ -59,7 +59,7 @@ export const tamilExtra = {
   "Support JWS": "சங்கத்திற்கு ஆதரவளிக்கவும்", "Help us serve with dignity, care, and compassion.": "கண்ணியத்துடனும் கருணையுடனும் சேவை செய்ய உதவுங்கள்.",
   "Your contribution helps Janaza Welfare Society continue serving families and the community.": "குடும்பங்களுக்கும் சமூகத்திற்கும் தொடர்ந்து சேவை செய்ய உங்கள் பங்களிப்பு உதவுகிறது.",
   "Submit Transfer Confirmation": "வங்கிப் பரிமாற்ற உறுதிப்படுத்தலைச் சமர்ப்பிக்கவும்", "View Support Details": "ஆதரவு விவரங்களைப் பார்க்கவும்", "Bank Transfer": "வங்கிப் பரிமாற்றம்", "Account Name": "கணக்குப் பெயர்", "Account Number": "கணக்கு இலக்கம்", "Serving with dignity.": "கண்ணியத்துடன் சேவை.",
-  "Add your service hours here": "சேவை நேரங்கள் உறுதிப்படுத்தப்பட வேண்டும்",
-  "Call the contact number above. Replace these placeholders with your organization’s verified details before publishing.": "சங்கத்தின் சரிபார்க்கப்பட்ட தொடர்பு விவரங்கள் வெளியிடப்பட வேண்டும்.",
+  "24 Hours – 7 Days a Week": "வாரத்தில் 7 நாட்களும் 24 மணி நேரமும்",
+  "Our team is available 24/7 to provide assistance and guidance. Please contact us whenever you need support.": "உங்களுக்கு உதவவும் வழிகாட்டவும் எங்கள் குழு எந்நேரமும் தயாராக உள்ளது. உதவி தேவைப்படும் போதெல்லாம் எங்களைத் தொடர்பு கொள்ளுங்கள்.",
   "Explore the work. See the care.": "சேவைகளை அறிக. அக்கறையை உணர்க.",
 } as const;

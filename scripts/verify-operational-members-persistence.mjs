@@ -12,7 +12,9 @@ nextEnv.loadEnvConfig(process.cwd());
 const { prisma } = await import('../lib/prisma.ts');
 const { PrismaClient } = await import('../generated/prisma/client.ts');
 const { PrismaMariaDb } = await import('@prisma/adapter-mariadb');
-const base='http://localhost:3000';
+const base=new URL(process.env.JWS_QA_BASE_URL ?? 'http://localhost:3000').origin;
+assert.match(base, /^http:\/\/(localhost|127\.0\.0\.1):\d+$/);
+assert.ok(['localhost','127.0.0.1'].includes(new URL(process.env.DATABASE_URL).hostname));
 const label='JWS QA TEST '+randomUUID();
 let fixtureId=null;
 const before=await prisma.operationalTeamMember.count();
@@ -44,6 +46,7 @@ try{
   try{const saved=await separate.operationalTeamMember.findUniqueOrThrow({where:{id:fixtureId}});assert.equal(saved.fullName,label);assert.deepEqual(saved.photo,created.photo);}finally{await separate.$disconnect();}
   console.log('PASS: approved-admin guard, committed name/photo-only create, persistence on a separate database connection');
   const page=loadServerModule('app/admin/(protected)/operational-team/page.tsx',{
+    '@/lib/portal-language':{getPortalTranslation:async()=>({t:text=>text})},
     '@/lib/prisma':{prisma},'@/lib/permissions':permissions,'@/lib/member-pagination':loadServerModule('lib/member-pagination.ts'),
     'next/link':({href,children,...props})=>React.createElement('a',{href,...props},children),
     'next/image':({src,alt})=>React.createElement('img',{src,alt}),

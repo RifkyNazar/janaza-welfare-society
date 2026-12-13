@@ -96,6 +96,7 @@ test('public grid supports 60 compact entries and renders only photos/names desp
 
 test('public team page queries separate paginated members and leaves leadership separate',async()=>{
   const {default:Team}=loadServerModule('app/(public)/team/page.tsx',{
+    "@/lib/public-metadata": loadServerModule("lib/public-metadata.ts"),
     '@/components/public-language':language,'next/link':({href,children})=>React.createElement('a',{href},children),
     '@/components/leadership-card':{LeadershipCard:()=>null},'@/components/page-hero':{PageHero:()=>null},
     '@/lib/leadership-team':{leadershipTeam:[]},'@/components/operational-members-grid':{OperationalMembersGrid:()=>null},

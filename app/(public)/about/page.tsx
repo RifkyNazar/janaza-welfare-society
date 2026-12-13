@@ -1,9 +1,13 @@
 import { T } from "@/components/public-language";
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-metadata";
 import Image from "next/image";
 import { PageHero } from "@/components/page-hero";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata = publicMetadata(
+  "/about",
+  "About JWS",
+  "Learn about Janaza Welfare Society and its community service in Kattankudy.",
+);
 
 export default function AboutPage() {
   return (

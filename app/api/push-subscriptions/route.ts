@@ -73,7 +73,7 @@ async function mutate(request: Request, operation: "enable" | "disable" | "statu
   let expectedOrigin: string;
   try {
     expectedOrigin = new URL(process.env.APP_BASE_URL || process.env.AUTH_URL ||
-      (process.env.NODE_ENV === "production" ? "https://www.jwskattankudy.lk" : url.origin)).origin;
+      (process.env.NODE_ENV === "production" ? "https://jwskattankudy.lk" : url.origin)).origin;
   } catch {
     return new Response(null, { status: 503 });
   }

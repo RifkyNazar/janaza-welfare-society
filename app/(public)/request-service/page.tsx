@@ -1,14 +1,15 @@
 import { T } from "@/components/public-language";
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-metadata";
 import Link from "next/link";
 import { ServiceRequestForm } from "@/components/service-request-form";
 import { browserPushKey } from "@/lib/notifications/push";
 import { randomBytes } from "node:crypto";
 
-export const metadata: Metadata = {
-  title: "Request Service | Janaza Welfare Society",
-  description: "Prepare a service request for Janaza Welfare Society, Kattankudy.",
-};
+export const metadata = publicMetadata(
+  "/request-service",
+  "Request Service",
+  "Prepare a service request for Janaza Welfare Society, Kattankudy.",
+);
 
 export default async function RequestServicePage() {
   return (

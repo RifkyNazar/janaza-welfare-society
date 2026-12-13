@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/public-metadata";
 import { T } from "@/components/public-language";
 import Link from "next/link";
 import { LeadershipCard } from "@/components/leadership-card";
@@ -6,6 +7,12 @@ import { leadershipTeam } from "@/lib/leadership-team";
 import { prisma } from "@/lib/prisma";
 import { OperationalMembersGrid } from "@/components/operational-members-grid";
 import { memberPage } from "@/lib/member-pagination";
+
+export const metadata = publicMetadata(
+  "/team",
+  "Our Team",
+  "Meet the leadership and operational team of Janaza Welfare Society.",
+);
 
 export const dynamic = "force-dynamic";
 

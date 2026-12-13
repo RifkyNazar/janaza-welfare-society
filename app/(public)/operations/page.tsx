@@ -1,11 +1,15 @@
 import { T } from "@/components/public-language";
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-metadata";
 import { OperationCard } from "@/components/operation-card";
 import { PageHero } from "@/components/page-hero";
 import { publicOperationSelect } from "@/lib/public-operations";
 import { prisma } from "@/lib/prisma";
 
-export const metadata: Metadata = { title: "Operations | Janaza Welfare Society", description: "Published community operations from Janaza Welfare Society." };
+export const metadata = publicMetadata(
+  "/operations",
+  "Operations",
+  "Published community operations from Janaza Welfare Society.",
+);
 export const dynamic = "force-dynamic";
 
 export default async function OperationsPage() {

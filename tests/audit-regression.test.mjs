@@ -26,7 +26,13 @@ test('supervisors and employees without profiles cannot query private task photo
     assert.equal(response.status, 404);
   }
 });
-test('push subscription rejects unapproved provider endpoints',async()=>{
+test('push subscription rejects unapproved provider endpoints',async t=>{
+  const previous = process.env.APP_BASE_URL;
+  t.after(() => {
+    if (previous === undefined) delete process.env.APP_BASE_URL;
+    else process.env.APP_BASE_URL = previous;
+  });
+  process.env.APP_BASE_URL = 'http://localhost';
   let stored=false;const endpoint=loadServerModule('lib/push-endpoint.ts');const route=loadServerModule('app/api/push-subscriptions/route.ts',{'@/auth':{auth:async()=>({user:{id:'1',role:'ADMIN'}})},'@/generated/prisma/client':{Prisma:{}},'@/lib/push-endpoint':endpoint,'@/lib/rate-limit':{consumeRateLimit:async()=>({allowed:true})},'@/lib/notifications/push-device':{},'@/lib/notifications/push':{pushConfigured:()=>true},'@/lib/prisma':{prisma:{user:{findFirst:async()=>({id:1})},staffPushSubscription:{create:async()=>{stored=true;}}}}});
   const request=new Request('http://localhost/api/push-subscriptions',{method:'POST',headers:{origin:'http://localhost','content-type':'application/json'},body:JSON.stringify({endpoint:'https://127.0.0.1/push',keys:{p256dh:'test',auth:'test'}})});
   assert.equal((await route.POST(request)).status,400);assert.equal(stored,false); assert.ok(endpoint.isAllowedPushEndpoint('https://fcm.googleapis.com/push'));

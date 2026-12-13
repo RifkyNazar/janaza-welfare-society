@@ -36,6 +36,7 @@ test("the public homepage supplies scheduled advertisements and active hero imag
   const AdvertisementBanners = () => null;
   const HeroCarousel = () => null;
   const { default: page } = loadServerModule("app/(public)/page.tsx", {
+    "@/lib/public-metadata": loadServerModule("lib/public-metadata.ts"),
     "@/components/emerald-sanctuary": { EmeraldSanctuary },
     "@/components/advertisement-banners": { AdvertisementBanners },
     "@/components/hero-carousel": { HeroCarousel },

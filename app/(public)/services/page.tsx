@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-metadata";
 import { PageHero } from "@/components/page-hero";
 import { ServiceCard } from "@/components/service-card";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata = publicMetadata(
+  "/services",
+  "Services",
+  "Explore Janaza services and guidance for families in Kattankudy.",
+);
 
 const services = [
   { title: "First Steps", description: "A clear overview of what to do immediately after a loved one passes away." },

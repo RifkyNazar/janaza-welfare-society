@@ -2,8 +2,12 @@ import { EmeraldSanctuary } from "@/components/emerald-sanctuary";
 import { AdvertisementBanners } from "@/components/advertisement-banners";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { prisma } from "@/lib/prisma";
-import type { Metadata } from "next";
-export const metadata: Metadata = { title: "Janaza Welfare Society | Kattankudy", description: "Compassionate Janaza assistance for families in Kattankudy. Request a service, track your request, and discover our community work." };
+import { publicMetadata } from "@/lib/public-metadata";
+export const metadata = publicMetadata(
+  "/",
+  "Janaza Welfare Society | Kattankudy",
+  "Compassionate Janaza assistance for families in Kattankudy. Request a service, track your request, and discover our community work.",
+);
 
 export const dynamic = "force-dynamic";
 

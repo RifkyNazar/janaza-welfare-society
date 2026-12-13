@@ -7,11 +7,13 @@ import { PublicLanguage } from "@/components/public-language";
 import { PushSessionCleanup } from "@/components/push-session-cleanup";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jwskattankudy.lk"),
+  robots: { index: false, follow: false },
   manifest: "/manifest.webmanifest",
   icons: { apple: "/images/jws/icon-192.png" },
   title: {
-    default: "Janaza Care",
-    template: "%s | Janaza Care",
+    default: "Janaza Welfare Society",
+    template: "%s | Janaza Welfare Society",
   },
   description:
     "Compassionate guidance and practical support for Muslim families.",

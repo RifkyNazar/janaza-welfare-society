@@ -67,7 +67,7 @@ If existing per-release environment files are needed, place private copies in th
 | Production setting | Required handling |
 | --- | --- |
 | `DATABASE_URL`, `AUTH_SECRET`, `EMPLOYEE_PIN_PEPPER` | Reuse the existing database and secrets. Preserve the employee PIN pepper across cutover and rollback. |
-| `AUTH_URL`, `APP_BASE_URL` | Use the canonical HTTPS origin `https://www.jwskattankudy.lk`. Push registration uses `APP_BASE_URL` for its origin check. |
+| `AUTH_URL`, `APP_BASE_URL` | Use the canonical HTTPS origin `https://jwskattankudy.lk`. Push registration uses `APP_BASE_URL` for its origin check. |
 | `NEXT_PUBLIC_WEB_PUSH_VAPID_PUBLIC_KEY`, `WEB_PUSH_VAPID_PRIVATE_KEY`, `WEB_PUSH_VAPID_SUBJECT` | Preserve the existing valid pair and subject. Supply the private key to the server only. Recover a missing key from protected storage before considering rotation. Key rotation requires devices to subscribe again. |
 | `JWS_PUSH_MAINTENANCE_SECRET` | Use the same random token in the app environment and root-owned curl configuration. Provision at least 32 characters in private storage if missing, for example using `openssl rand -hex 32`. |
 | Existing SMTP, TEXT.LK and media configuration | Preserve all current values, including sender IDs, flags and configured storage roots. Keep QA transport flags and fixtures out of production. |
@@ -162,10 +162,10 @@ sudo journalctl -u jws-push-maintenance.service -n 30 --no-pager
 ## 5. Verify before announcing completion
 
 ```bash
-curl --fail --silent --show-error -I https://www.jwskattankudy.lk/request-service
-curl --fail --silent --show-error -I https://www.jwskattankudy.lk/sw.js
-curl --fail --silent --show-error -I https://www.jwskattankudy.lk/manifest.webmanifest
-curl --silent --output /dev/null --write-out '%{http_code}\n' -X POST https://www.jwskattankudy.lk/api/maintenance/push
+curl --fail --silent --show-error -I https://jwskattankudy.lk/request-service
+curl --fail --silent --show-error -I https://jwskattankudy.lk/sw.js
+curl --fail --silent --show-error -I https://jwskattankudy.lk/manifest.webmanifest
+curl --silent --output /dev/null --write-out '%{http_code}\n' -X POST https://jwskattankudy.lk/api/maintenance/push
 curl --silent --output /dev/null --write-out '%{http_code}\n' -X POST "$UPSTREAM/api/maintenance/push"
 ```
 
